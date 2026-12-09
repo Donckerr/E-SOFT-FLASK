@@ -45,22 +45,6 @@ def search_file_by_id(file_id):
     finally:
         session.close()
 
-def delete_file(file_id):
-    session = SessionLocal()
-    try:
-        file = session.get(UploadedFile, file_id)
-        if file:
-            session.delete(file)
-            session.commit()
-            return "Файл успешно удален"
-        else:
-            return f"Файл не найден: {file_id}"
-    except SQLAlchemyError:
-        session.rollback()
-        raise DBException("Ошибка удаления файла")
-    finally:
-        session.close()
-
 
 class AnalysisDB:
     def create(self, analysis):

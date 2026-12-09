@@ -1,10 +1,11 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_file
 
 app = Flask(__name__)
 
 
 import model
 import logic
+import io
 
 
 _analysis_logic = logic.AnalysisLogic()
@@ -44,5 +45,16 @@ def get_clean_data():
             return jsonify({"error": "file_id parameter is required"}), 400
         df_cleaned = _analysis_logic.get_clean_data(file_id)
         return jsonify(df_cleaned.to_dict('records')), 200
+    except logic.NotFoundException as ex:
+        return jsonify({"error": str(ex)}), 404
+
+@app.route("/data/plot", methods=['GET'])
+def get_plot():
+    try:
+        file_id = request.args.get('file_id', type=int)
+        if file_id is None:
+            return jsonify({"error": "file_id parameter is required"}), 400
+        plot_bytes = _analysis_logic.get_plot(file_id)
+        return send_file(io.BytesIO(plot_bytes), mimetype='image/png', as_attachment=False, download_name=f'plot_{file_id}.png')
     except logic.NotFoundException as ex:
         return jsonify({"error": str(ex)}), 404

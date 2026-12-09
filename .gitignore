@@ -6,3 +6,5 @@ test.txt
 storage.py
 .venv
 .vscode
+
+backend/__pycache__
