@@ -33,7 +33,7 @@ def upload():
             data=file.read()
         )
         analysis_id = _analysis_logic.upload(uploaded_file)
-        return jsonify({"analysis_id": analysis_id}), 201
+        return jsonify({"file_id": uploaded_file.id, "analysis_id": analysis_id}), 201
     except logic.UnsupportedFileTypeException as ex:
         return jsonify({"error": str(ex)}), 415
 

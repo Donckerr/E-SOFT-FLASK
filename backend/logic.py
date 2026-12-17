@@ -70,7 +70,7 @@ class AnalysisLogic:
             raise UnsupportedFileTypeException(f"Unsupported file type: {extension}")
 
     def clean_data(self, df: pd.DataFrame) -> pd.DataFrame:
-        df_cleaned = df.drop_duplicates()
+        df_cleaned = df.drop_duplicates().copy()
         numeric_columns = df_cleaned.select_dtypes(include=['number', ])
         numeric_columns = numeric_columns.fillna(numeric_columns.mean())
         df_cleaned[numeric_columns.columns] = numeric_columns
